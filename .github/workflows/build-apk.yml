@@ -39,6 +39,10 @@ jobs:
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
+      - name: Build word list
+        # words.json is gitignored (license + size). Generate it from kajweb/dict.
+        run: npm run build:words
+
       - name: Generate native Android project
         run: npx expo prebuild --platform android --no-install --clean
 
